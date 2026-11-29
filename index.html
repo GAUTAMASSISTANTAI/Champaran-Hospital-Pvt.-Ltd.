@@ -96,7 +96,7 @@
             padding: 8px 16px;
             border-radius: 6px;
         }
-        /* Hero Section with Front Building Background (hospital-photo-2.jpg) */
+        /* Hero Section */
         .hero {
             background: linear-gradient(105deg, rgba(15, 76, 129, 0.90) 45%, rgba(0, 168, 150, 0.84) 100%), url('hospital-photo-2.jpg') center/cover no-repeat;
             background-color: var(--primary);
@@ -191,7 +191,7 @@
         /* Specialist & Management Grid */
         .team-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 20px;
         }
         .member-card {
@@ -243,6 +243,65 @@
             font-size: 0.94rem;
             color: var(--text-muted);
             line-height: 1.5;
+        }
+        /* Dental Care & All Services Section */
+        .dental-section-box {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.07);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 0.95fr 1.25fr;
+            border-left: 6px solid var(--secondary);
+        }
+        .dental-img-wrap {
+            position: relative;
+            min-height: 320px;
+            background-color: #e0f2fe;
+        }
+        .dental-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .dental-content {
+            padding: 32px;
+        }
+        .dental-badge {
+            display: inline-block;
+            background: #e0f2f1;
+            color: #00695c;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .dental-content h3 {
+            color: var(--primary);
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+        .dental-content p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-size: 0.98rem;
+        }
+        .dental-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .dental-item {
+            background: var(--bg-light);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            border-left: 3px solid var(--secondary);
         }
         /* Campus Gallery */
         .gallery-grid {
@@ -508,6 +567,7 @@
             .hero-inner { grid-template-columns: 1fr; text-align: center; }
             .cta-buttons { justify-content: center; }
             .treatments-map-grid { grid-template-columns: 1fr; }
+            .dental-section-box { grid-template-columns: 1fr; }
         }
         @media (max-width: 600px) {
             .hero-text h1 { font-size: 2rem; }
@@ -527,12 +587,12 @@
     <header>
         <div class="nav-container">
             <div class="brand-wrap">
-                <!-- Hospital Logo: hospital-logo.png -->
                 <img src="hospital-logo.png" onerror="this.onerror=null; this.src='hospital-logo.jpg';" alt="Champaran Hospital Pvt. Ltd. Logo" class="hospital-logo">
                 <div class="logo">Champaran Hospital <span>Pvt. Ltd.</span></div>
             </div>
             <nav>
                 <a href="#team">Our Doctors</a>
+                <a href="#dental">Dental Care</a>
                 <a href="#gallery">Gallery</a>
                 <a href="#facilities">Facilities</a>
                 <a href="#treatments">Treatments</a>
@@ -542,7 +602,7 @@
         </div>
     </header>
 
-    <!-- Hero Section with hospital-photo-2.jpg & hospital-photo-1.jpg -->
+    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-inner">
             <div class="hero-text">
@@ -566,7 +626,7 @@
         <p class="section-subtitle">Experienced leadership and dedicated doctors serving Chakia & East Champaran 24/7</p>
         
         <div class="team-grid">
-            <!-- Director (Only Owner Photo Included) -->
+            <!-- Director -->
             <div class="member-card owner-highlight">
                 <span class="role-pill">Director</span>
                 <img src="owner-of-hospital.png" onerror="this.onerror=null; this.src='owner-of-hospital.jpg';" alt="Dr. Angesh Kumar - Director" class="member-photo">
@@ -574,39 +634,64 @@
                 <p class="member-qual">Vice President, Aayush Medical Association<br>Life Member, Indian Red Cross Society</p>
             </div>
 
-            <!-- Dr. Sunil Kumar (No Photo) -->
+            <!-- Managing Director -->
+            <div class="member-card owner-highlight">
+                <span class="role-pill">Managing Director | Obs & Gynecologist</span>
+                <h3>Dr. Rangeela Kumari</h3>
+                <p class="member-qual">Obs & Gynecologist<br>Women's Health & Maternity Care Specialist</p>
+            </div>
+
+            <!-- Dr. Sunil Kumar -->
             <div class="member-card">
-                <span class="role-pill">General Physician</span>
+                <span class="role-pill">General Physician & Critical Care</span>
                 <h3>Dr. Sunil Kumar</h3>
-                <p class="member-qual">MBBS, DNB<br>Reg. No.- 5372</p>
+                <p class="member-qual">MBBS, DNB<br>Ex-Medica</p>
             </div>
 
-            <!-- Dr. Jamil Asad (No Photo) -->
+            <!-- Dr. Parwesh Kumar -->
             <div class="member-card">
-                <span class="role-pill">General Physician</span>
-                <h3>Dr. Jamil Asad</h3>
-                <p class="member-qual">MBBS, MD Patna<br>Reg. No.- 38596</p>
+                <span class="role-pill">General, Urology & Laparoscopic Surgeon</span>
+                <h3>Dr. Parwesh Kumar</h3>
+                <p class="member-qual">MBBS, MS (Laparoscopy)<br>SR - SKMCH Muzaffarpur</p>
             </div>
 
-            <!-- Dr. R. N. Singh (No Photo) -->
+            <!-- Dr. Shwetank Shivam -->
             <div class="member-card">
-                <span class="role-pill">General Physician</span>
-                <h3>Dr. R. N. Singh</h3>
-                <p class="member-qual">MBBS (DMCH), DHRD (CHEN.), Ex-Faculty S.K.M.C.H. (Muz.), Ex-Consultant N.L.E.P. (Bihar), Civil Assistant Surgeon (Retd.) | Reg. No.- 9504 (B.C.M.R.)</p>
+                <span class="role-pill">Joint Replacement & Orthopedic Surgeon</span>
+                <h3>Dr. Shwetank Shivam</h3>
+                <p class="member-qual">MBBS, MS (Ortho)<br>SR - PMCH Patna (Gold Medalist)</p>
             </div>
 
-            <!-- Dr. Sonali Shrivastava (No Photo) -->
+            <!-- Dr. Amit Kumar -->
             <div class="member-card">
-                <span class="role-pill">Dental Surgeon</span>
-                <h3>Dr. Sonali Shrivastava</h3>
-                <p class="member-qual">BDS (Kol)<br>Dental & Oral Care Specialist</p>
+                <span class="role-pill">General Dental Surgeon</span>
+                <h3>Dr. Amit Kumar</h3>
+                <p class="member-qual">BDS<br>Complete Dental & Oral Care Specialist</p>
             </div>
+        </div>
+    </section>
 
-            <!-- Dr. Sevantak Shivam (No Photo) -->
-            <div class="member-card">
-                <span class="role-pill">Orthopedic Surgeon</span>
-                <h3>Dr. Sevantak Shivam</h3>
-                <p class="member-qual">MBBS, MS (Ortho)<br>Bone & Joint Specialist</p>
+    <!-- Dental Care & All Services Section -->
+    <section id="dental" class="container" style="padding-top: 10px;">
+        <div class="dental-section-box">
+            <div class="dental-img-wrap">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Modern Dental Care Clinic at Champaran Hospital">
+            </div>
+            <div class="dental-content">
+                <span class="dental-badge">🦷 ADVANCED DENTAL DEPARTMENT</span>
+                <h3>Dental Care & All Oral Services</h3>
+                <p>Complete painless dental treatments and modern oral care available at Champaran Hospital under the supervision of <strong>Dr. Amit Kumar (BDS)</strong>.</p>
+                <div class="dental-services-grid">
+                    <div class="dental-item">✔ Root Canal Treatment (RCT)</div>
+                    <div class="dental-item">✔ Painless Tooth Extraction</div>
+                    <div class="dental-item">✔ Scaling & Teeth Cleaning</div>
+                    <div class="dental-item">✔ Cavity Filling & Restoration</div>
+                    <div class="dental-item">✔ Crown, Bridge & Dentures</div>
+                    <div class="dental-item">✔ Pyorrhea & Gum Treatment</div>
+                    <div class="dental-item">✔ Wisdom Tooth Surgery</div>
+                    <div class="dental-item">✔ Kids & Family Dental Checkup</div>
+                </div>
+                <a href="#appointment" class="btn btn-call">📅 Book Dental Consultation</a>
             </div>
         </div>
     </section>
@@ -636,6 +721,7 @@
                 <ul>
                     <li>All types of surgical operations (OT) available</li>
                     <li>24-Hour Emergency & Modern ICU facility</li>
+                    <li>Complete Dental Care & Oral Surgery Unit</li>
                     <li>Advanced Pathology & Diagnostic Lab</li>
                     <li>In-house Medical Store (Pharmacy) available</li>
                     <li>Special care & facilities for poor and helpless patients</li>
@@ -653,6 +739,7 @@
                     <span class="equip-tag">Monitor</span>
                     <span class="equip-tag">BiPAP</span>
                     <span class="equip-tag">CPAP</span>
+                    <span class="equip-tag">Modern Dental Chair</span>
                     <span class="equip-tag">24/7 Emergency Support</span>
                 </div>
             </div>
@@ -679,11 +766,11 @@
                         <label for="doctorSelect">Select Specialist Doctor *</label>
                         <select id="doctorSelect" required>
                             <option value="">-- Choose a Doctor --</option>
-                            <option value="Dr. Sunil Kumar (General Physician)">Dr. Sunil Kumar (General Physician)</option>
-                            <option value="Dr. Jamil Asad (General Physician)">Dr. Jamil Asad (General Physician)</option>
-                            <option value="Dr. R. N. Singh (General Physician)">Dr. R. N. Singh (General Physician)</option>
-                            <option value="Dr. Sonali Shrivastava (Dental Surgeon)">Dr. Sonali Shrivastava (Dental Surgeon)</option>
-                            <option value="Dr. Sevantak Shivam (Orthopedic Surgeon)">Dr. Sevantak Shivam (Orthopedic Surgeon)</option>
+                            <option value="Dr. Rangeela Kumari (Obs & Gynecologist)">Dr. Rangeela Kumari (Obs & Gynecologist)</option>
+                            <option value="Dr. Sunil Kumar (General Physician & Critical Care)">Dr. Sunil Kumar (General Physician & Critical Care)</option>
+                            <option value="Dr. Parwesh Kumar (General, Urology & Laparoscopic Surgeon)">Dr. Parwesh Kumar (General, Urology & Laparoscopic Surgeon)</option>
+                            <option value="Dr. Shwetank Shivam (Joint Replacement & Orthopedic Surgeon)">Dr. Shwetank Shivam (Joint Replacement & Orthopedic Surgeon)</option>
+                            <option value="Dr. Amit Kumar (General Dental Surgeon)">Dr. Amit Kumar (General Dental Surgeon)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -734,7 +821,7 @@
                     <span class="disease-badge">Thyroid Disease</span>
                     <span class="disease-badge">Liver Disease</span>
                     <span class="disease-badge">Gastritis & Ulcer</span>
-                    <span class="disease-badge">Pyorrhea (Dental)</span>
+                    <span class="disease-badge">Pyorrhea & Dental Care</span>
                 </div>
             </div>
 
@@ -752,7 +839,7 @@
         </div>
     </section>
 
-    <!-- Footer with Hospital Contact & GAUTAM MAURYA Credit (my-logo) -->
+    <!-- Footer -->
     <footer id="contact">
         <div class="footer-top">
             <div class="hospital-footer-info">
