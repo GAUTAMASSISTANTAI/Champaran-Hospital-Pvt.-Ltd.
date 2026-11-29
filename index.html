@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champaran Hospital Pvt. Ltd. | 24/7 Healthcare & Emergency Services in Chakia</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --secondary: #00a896;
+            --accent: #e63946;
+            --whatsapp: #25D366;
+            --bg-light: #f4f7f6;
+            --text-dark: #1d3557;
+            --text-muted: #555;
+            --white: #ffffff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        /* Top Emergency Bar */
+        .top-bar {
+            background-color: var(--accent);
+            color: var(--white);
+            text-align: center;
+            padding: 8px 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        /* Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1180px;
+            margin: auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hospital-logo {
+            height: 55px;
+            width: auto;
+            max-width: 140px;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .logo span {
+            color: var(--secondary);
+            display: block;
+            font-size: 0.92rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .nav-book-btn {
+            background-color: var(--whatsapp);
+            color: var(--white) !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+        /* Hero Section with Front Building Background (hospital-photo-2.jpg) */
+        .hero {
+            background: linear-gradient(105deg, rgba(15, 76, 129, 0.90) 45%, rgba(0, 168, 150, 0.84) 100%), url('hospital-photo-2.jpg') center/cover no-repeat;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 20px;
+        }
+        .hero-inner {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 35px;
+            align-items: center;
+        }
+        .iso-badge {
+            display: inline-block;
+            background-color: #ffd166;
+            color: #1d3557;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .hero-text h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: transform 0.2s, opacity 0.2s;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+        .btn-call {
+            background-color: var(--whatsapp);
+            color: var(--white);
+        }
+        .btn-map {
+            background-color: rgba(255,255,255,0.15);
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+        .hero-inset-card {
+            background: var(--white);
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+        }
+        .hero-inset-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+        /* General Container */
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+        /* Specialist & Management Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .member-card {
+            background: var(--white);
+            padding: 26px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .member-card.owner-highlight {
+            border-top: 4px solid var(--primary);
+            background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+        }
+        .role-pill {
+            display: inline-block;
+            background: #e0f2f1;
+            color: #00695c;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .owner-highlight .role-pill {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .member-photo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin: 0 auto 14px;
+            display: block;
+            background-color: #e2e8f0;
+        }
+        .member-card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        .member-qual {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        /* Campus Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-top: 15px;
+        }
+        .gallery-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-caption {
+            padding: 12px 15px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        /* Facilities & Equipment Two Column */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .info-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .info-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 8px;
+        }
+        .info-box ul {
+            list-style: none;
+        }
+        .info-box ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-weight: 500;
+        }
+        .info-box ul li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        .tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .equip-tag {
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* Online Appointment Booking */
+        .booking-wrapper {
+            background: var(--white);
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--whatsapp);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .submit-booking-btn {
+            background-color: var(--whatsapp);
+            color: var(--white);
+            border: none;
+            padding: 14px 25px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .submit-booking-btn:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-2px);
+        }
+        /* Treatments & Google Maps Side-by-Side */
+        .treatments-map-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .disease-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+        .disease-badge {
+            background-color: var(--white);
+            border: 1px solid #dce4ec;
+            color: var(--text-dark);
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .map-card {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+        }
+        .map-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        /* Footer */
+        footer {
+            background-color: #0b2545;
+            color: var(--white);
+            padding: 40px 20px 20px;
+        }
+        .footer-top {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+        .hospital-footer-info p {
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+            opacity: 0.95;
+        }
+        /* GAUTAM MAURYA Developer Credit Card */
+        .dev-credit-box {
+            background: #000000;
+            border: 2px solid #ff1e1e;
+            border-radius: 12px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .dev-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff1e1e;
+            background-color: #111;
+            flex-shrink: 0;
+        }
+        .dev-info h5 {
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .dev-info h5 span {
+            color: #ff3b3b;
+        }
+        .dev-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .dev-btn {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .btn-insta {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+        .btn-yt {
+            background-color: #FF0000;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 18px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        /* Floating Quick Call & WhatsApp Buttons */
+        .floating-actions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+        .float-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        }
+        .float-wa { background-color: var(--whatsapp); }
+        .float-call { background-color: var(--accent); }
+
+        @media (max-width: 850px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .cta-buttons { justify-content: center; }
+            .treatments-map-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .hero-text h1 { font-size: 2rem; }
+            nav { margin-top: 10px; }
+            nav a { margin: 0 10px 8px 0; font-size: 0.9rem; display: inline-block; }
+            .dev-credit-box { flex-direction: column; text-align: center; }
+            .dev-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        🚨 24/7 Emergency Services Available | Call Now: 9572147793, 7368968754
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <div class="brand-wrap">
+                <!-- Hospital Logo: hospital-logo.png -->
+                <img src="hospital-logo.png" onerror="this.onerror=null; this.src='hospital-logo.jpg';" alt="Champaran Hospital Pvt. Ltd. Logo" class="hospital-logo">
+                <div class="logo">Champaran Hospital <span>Pvt. Ltd.</span></div>
+            </div>
+            <nav>
+                <a href="#team">Our Doctors</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#facilities">Facilities</a>
+                <a href="#treatments">Treatments</a>
+                <a href="#contact">Contact</a>
+                <a href="#appointment" class="nav-book-btn">Book Appointment</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with hospital-photo-2.jpg & hospital-photo-1.jpg -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="iso-badge">⭐ ISO 9001 : 2015 CERTIFIED HOSPITAL</div>
+                <h1>Champaran Hospital Pvt. Ltd.</h1>
+                <p>Trusted Multi-Specialty Care, Advanced Diagnostics, Surgical Operations & 24-Hour Emergency Support at New Bypass, Madhuban Road, Chakia, Bihar.</p>
+                <div class="cta-buttons">
+                    <a href="tel:9572147793" class="btn btn-call">📞 Call Now: 9572147793</a>
+                    <a href="#treatments" class="btn btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+            <div class="hero-inset-card">
+                <img src="hospital-photo-1.jpg" onerror="this.onerror=null; this.src='hospital-photo-1.png';" alt="Champaran Hospital Reception & OPD Corridor">
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialist & Management Team -->
+    <section id="team" class="container">
+        <h2 class="section-title">Director & Specialist Doctors</h2>
+        <p class="section-subtitle">Experienced leadership and dedicated doctors serving Chakia & East Champaran 24/7</p>
+        
+        <div class="team-grid">
+            <!-- Director (Only Owner Photo Included) -->
+            <div class="member-card owner-highlight">
+                <span class="role-pill">Director</span>
+                <img src="owner-of-hospital.png" onerror="this.onerror=null; this.src='owner-of-hospital.jpg';" alt="Dr. Angesh Kumar - Director" class="member-photo">
+                <h3>Dr. Angesh Kumar</h3>
+                <p class="member-qual">Vice President, Aayush Medical Association<br>Life Member, Indian Red Cross Society</p>
+            </div>
+
+            <!-- Dr. Sunil Kumar (No Photo) -->
+            <div class="member-card">
+                <span class="role-pill">General Physician</span>
+                <h3>Dr. Sunil Kumar</h3>
+                <p class="member-qual">MBBS, DNB<br>Reg. No.- 5372</p>
+            </div>
+
+            <!-- Dr. Jamil Asad (No Photo) -->
+            <div class="member-card">
+                <span class="role-pill">General Physician</span>
+                <h3>Dr. Jamil Asad</h3>
+                <p class="member-qual">MBBS, MD Patna<br>Reg. No.- 38596</p>
+            </div>
+
+            <!-- Dr. R. N. Singh (No Photo) -->
+            <div class="member-card">
+                <span class="role-pill">General Physician</span>
+                <h3>Dr. R. N. Singh</h3>
+                <p class="member-qual">MBBS (DMCH), DHRD (CHEN.), Ex-Faculty S.K.M.C.H. (Muz.), Ex-Consultant N.L.E.P. (Bihar), Civil Assistant Surgeon (Retd.) | Reg. No.- 9504 (B.C.M.R.)</p>
+            </div>
+
+            <!-- Dr. Sonali Shrivastava (No Photo) -->
+            <div class="member-card">
+                <span class="role-pill">Dental Surgeon</span>
+                <h3>Dr. Sonali Shrivastava</h3>
+                <p class="member-qual">BDS (Kol)<br>Dental & Oral Care Specialist</p>
+            </div>
+
+            <!-- Dr. Sevantak Shivam (No Photo) -->
+            <div class="member-card">
+                <span class="role-pill">Orthopedic Surgeon</span>
+                <h3>Dr. Sevantak Shivam</h3>
+                <p class="member-qual">MBBS, MS (Ortho)<br>Bone & Joint Specialist</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Photo Gallery Section -->
+    <section id="gallery" class="container" style="padding-top: 10px;">
+        <h2 class="section-title">Hospital Campus & OPD Gallery</h2>
+        <p class="section-subtitle">Front entrance, in-house pharmacy, and patient care corridor at Champaran Hospital Pvt. Ltd.</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="hospital-photo-2.jpg" onerror="this.onerror=null; this.src='hospital-photo-2.png';" alt="Champaran Hospital Pvt. Ltd. Building & Pharmacy">
+                <div class="gallery-caption">Champaran Hospital Pvt. Ltd. — Main Building & In-House Medical Store</div>
+            </div>
+            <div class="gallery-card">
+                <img src="hospital-photo-1.jpg" onerror="this.onerror=null; this.src='hospital-photo-1.png';" alt="Champaran Hospital Reception & OPD Waiting Area">
+                <div class="gallery-caption">Reception Counter & Patient OPD Waiting Corridor</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities & Equipment -->
+    <section id="facilities" class="container" style="padding-top: 10px;">
+        <div class="two-col">
+            <div class="info-box">
+                <h3>Our Key Facilities</h3>
+                <ul>
+                    <li>All types of surgical operations (OT) available</li>
+                    <li>24-Hour Emergency & Modern ICU facility</li>
+                    <li>Advanced Pathology & Diagnostic Lab</li>
+                    <li>In-house Medical Store (Pharmacy) available</li>
+                    <li>Special care & facilities for poor and helpless patients</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Available Medical Equipment</h3>
+                <p style="margin-bottom: 15px; color: var(--text-muted);">Equipped with modern life-saving and critical care machines:</p>
+                <div class="tags-wrap">
+                    <span class="equip-tag">ECG</span>
+                    <span class="equip-tag">Oxygen</span>
+                    <span class="equip-tag">Nebulizer</span>
+                    <span class="equip-tag">Suction Machine</span>
+                    <span class="equip-tag">Monitor</span>
+                    <span class="equip-tag">BiPAP</span>
+                    <span class="equip-tag">CPAP</span>
+                    <span class="equip-tag">24/7 Emergency Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online WhatsApp Appointment Booking -->
+    <section id="appointment" class="container" style="padding-top: 10px;">
+        <h2 class="section-title">Book Online Appointment On WhatsApp</h2>
+        <p class="section-subtitle">Fill out the details below to send your appointment request directly to our hospital desk</p>
+        
+        <div class="booking-wrapper">
+            <form id="bookingForm" onsubmit="bookOnWhatsApp(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Patient Full Name *</label>
+                        <input type="text" id="patientName" placeholder="Enter patient's name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Mobile Number *</label>
+                        <input type="tel" id="patientPhone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctorSelect">Select Specialist Doctor *</label>
+                        <select id="doctorSelect" required>
+                            <option value="">-- Choose a Doctor --</option>
+                            <option value="Dr. Sunil Kumar (General Physician)">Dr. Sunil Kumar (General Physician)</option>
+                            <option value="Dr. Jamil Asad (General Physician)">Dr. Jamil Asad (General Physician)</option>
+                            <option value="Dr. R. N. Singh (General Physician)">Dr. R. N. Singh (General Physician)</option>
+                            <option value="Dr. Sonali Shrivastava (Dental Surgeon)">Dr. Sonali Shrivastava (Dental Surgeon)</option>
+                            <option value="Dr. Sevantak Shivam (Orthopedic Surgeon)">Dr. Sevantak Shivam (Orthopedic Surgeon)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="visitDate">Preferred Date *</label>
+                        <input type="date" id="visitDate" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="problemDesc">Health Issue / Symptoms (Optional)</label>
+                        <textarea id="problemDesc" rows="3" placeholder="Briefly describe the health issue or reason for visit..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-booking-btn">💬 Book Online Appointment On WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Treatments & Google Maps Location -->
+    <section id="treatments" class="container" style="padding-top: 15px;">
+        <div class="treatments-map-grid">
+            <div>
+                <h2 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 14px;">Treatments & Diseases Covered</h2>
+                <div class="disease-grid">
+                    <span class="disease-badge">Fever</span>
+                    <span class="disease-badge">Jaundice</span>
+                    <span class="disease-badge">Diabetes (Sugar)</span>
+                    <span class="disease-badge">Blood Pressure</span>
+                    <span class="disease-badge">Paralysis</span>
+                    <span class="disease-badge">Filaria</span>
+                    <span class="disease-badge">Hepatitis B</span>
+                    <span class="disease-badge">Malaria</span>
+                    <span class="disease-badge">Kala-azar</span>
+                    <span class="disease-badge">Typhoid</span>
+                    <span class="disease-badge">Cough & Asthma</span>
+                    <span class="disease-badge">Tuberculosis (TB)</span>
+                    <span class="disease-badge">Epilepsy</span>
+                    <span class="disease-badge">Brain Fever</span>
+                    <span class="disease-badge">Dengue</span>
+                    <span class="disease-badge">Hysteria</span>
+                    <span class="disease-badge">Stomach Diseases</span>
+                    <span class="disease-badge">Chest Diseases</span>
+                    <span class="disease-badge">Arthritis & Joint Pain</span>
+                    <span class="disease-badge">Mental Illness</span>
+                    <span class="disease-badge">Unconsciousness</span>
+                    <span class="disease-badge">Tetanus</span>
+                    <span class="disease-badge">Gynecological Diseases</span>
+                    <span class="disease-badge">Urinary Diseases</span>
+                    <span class="disease-badge">E. coli Infection</span>
+                    <span class="disease-badge">Thyroid Disease</span>
+                    <span class="disease-badge">Liver Disease</span>
+                    <span class="disease-badge">Gastritis & Ulcer</span>
+                    <span class="disease-badge">Pyorrhea (Dental)</span>
+                </div>
+            </div>
+
+            <div class="map-card">
+                <h3>📍 Find Us on Google Maps</h3>
+                <iframe 
+                    src="https://maps.google.com/maps?q=Champaran%20Hospital%20pvt%20LTD%20New%20Bypass%20Madhuban%20Rd%20Chakia%20Bihar%20845412&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="270" 
+                    style="border:0; border-radius: 8px; display:block;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Hospital Contact & GAUTAM MAURYA Credit (my-logo) -->
+    <footer id="contact">
+        <div class="footer-top">
+            <div class="hospital-footer-info">
+                <p>📞 <strong>9572147793, 7368968754</strong> (24/7 Emergency & Appointment)</p>
+                <p>📍 <strong>New Bypass, Madhuban Road, (Vinay Ojha Market), Chakia, Bihar - 845412</strong></p>
+            </div>
+
+            <!-- GAUTAM MAURYA Developer Credit Card -->
+            <div class="dev-credit-box">
+                <img src="my-logo.jpeg" onerror="this.onerror=null; this.src='my-logo.jpg';" alt="GAUTAM MAURYA" class="dev-avatar">
+                <div class="dev-info">
+                    <h5>Website Designed & Developed by <span>GAUTAM MAURYA</span></h5>
+                    <div class="dev-links">
+                        <a href="https://www.instagram.com/GAUTAMMAURYAA" target="_blank" class="dev-btn btn-insta">📸 @GAUTAMMAURYAA</a>
+                        <a href="https://www.youtube.com/@gautammauryaaa" target="_blank" class="dev-btn btn-yt">▶️ @gautammauryaaa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Champaran Hospital Pvt. Ltd., Chakia. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Floating Quick Call & WhatsApp Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/919572147793" target="_blank" class="float-btn float-wa" title="Chat on WhatsApp">💬</a>
+        <a href="tel:9572147793" class="float-btn float-call" title="Emergency Call Now">📞</a>
+    </div>
+
+    <script>
+        function bookOnWhatsApp(event) {
+            event.preventDefault();
+            const name = document.getElementById('patientName').value.trim();
+            const phone = document.getElementById('patientPhone').value.trim();
+            const doctor = document.getElementById('doctorSelect').value;
+            const date = document.getElementById('visitDate').value;
+            const problem = document.getElementById('problemDesc').value.trim() || "Not specified";
+
+            const hospitalWhatsApp = "919572147793";
+            const message = `*New Appointment Request - Champaran Hospital*%0A%0A` +
+                            `*Patient Name:* ${encodeURIComponent(name)}%0A` +
+                            `*Mobile No:* ${encodeURIComponent(phone)}%0A` +
+                            `*Doctor:* ${encodeURIComponent(doctor)}%0A` +
+                            `*Preferred Date:* ${encodeURIComponent(date)}%0A` +
+                            `*Health Issue:* ${encodeURIComponent(problem)}`;
+
+            window.open(`https://wa.me/${hospitalWhatsApp}?text=${message}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
